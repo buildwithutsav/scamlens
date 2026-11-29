@@ -81,8 +81,11 @@ function App() {
   } | null>(null)
   
   const [totalXP, setTotalXP] = useState(() => {
-    const saved = Number(localStorage.getItem('scamlens-xp'))
-    return Number.isFinite(saved) && saved >= 240 ? saved : 240
+    const stored = localStorage.getItem('scamlens-xp')
+    if (stored === null) return 0
+
+    const saved = Number(stored)
+    return Number.isFinite(saved) && saved >= 0 ? saved : 0
   })
   const [arenaStats, setArenaStats] = useState(() => {
     try {
@@ -112,6 +115,7 @@ function App() {
   const navigate = (page: NavItem) => {
     setActive(page)
     setMobileMenu(false)
+    if (page !== 'Arena') setSelectedChallenge(null)
   }
 
       const awardXP = (amount: number, source: string) => {
@@ -368,9 +372,11 @@ function App() {
                     <div className="achievement-icon"><Star size={18} /></div>
                     <div>
                       <strong>First steps</strong>
-                      <p>Your detective journey has begun.</p>
+                      <p>{totalXP > 0 ? 'Your detective journey has begun.' : 'Earn your first XP to unlock this milestone.'}</p>
                     </div>
-                    <span className="earned-label">EARNED</span>
+                    <span className={totalXP > 0 ? 'earned-label' : 'locked-label'}>
+                      {totalXP > 0 ? 'EARNED' : 'LOCKED'}
+                    </span>
                   </div>
                 </div>
 
@@ -432,7 +438,7 @@ function App() {
                     className={`challenge-card challenge-yellow ${selectedChallenge === 2 ? 'challenge-selected' : ''}`}
                     onClick={() => {
                       setSelectedChallenge(2)
-                      navigate('Learn')
+                      navigate('Arena')
                     }}
                   >
                     <div className="challenge-icon"><Search size={23} /></div>
@@ -471,7 +477,10 @@ function App() {
           ) : active === 'Investigate' ? (
             <Investigate />
           ) : active === 'Arena' ? (
-            <Arena onRoundComplete={recordArenaRound} />
+            <Arena
+              onRoundComplete={recordArenaRound}
+              initialMode={selectedChallenge === 2 ? 'redflags' : undefined}
+            />
           ) : active === 'Learn' ? (
             <Learn onLessonComplete={addXP} />
           ) : (

@@ -119,10 +119,13 @@ const cases: Case[] = [
 
 type Mode = 'classify' | 'redflags' | 'timed'
 
-function Arena({ onRoundComplete }: { onRoundComplete: (result: { cases: number; correct: number; xp: number }) => number }) {
+function Arena({ onRoundComplete, initialMode }: {
+  onRoundComplete: (result: { cases: number; correct: number; xp: number }) => number
+  initialMode?: Mode
+}) {
   const xpAwarded = useRef(false)
-  const [mode, setMode] = useState<Mode>('classify')
-  const [selectedMode, setSelectedMode] = useState<Mode | null>(null)
+  const [mode, setMode] = useState<Mode>(initialMode ?? 'classify')
+  const [selectedMode, setSelectedMode] = useState<Mode | null>(initialMode ?? null)
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<(string | null)[]>(Array(6).fill(null))
   const [selectedFlags, setSelectedFlags] = useState<string[]>([])
