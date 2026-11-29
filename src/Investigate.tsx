@@ -26,8 +26,8 @@ const rules: {
   },
   {
     pattern: /\b(otp|one.time password|upi pin|password|cvv|card number|login credentials|verification code)\b/i,
-    signal: { title: 'Sensitive information requested', severity: 'high', icon: 'key' },
-    explanation: 'The message mentions sensitive credentials. Never share an OTP, UPI PIN, CVV or password with someone who contacts you.'
+    signal: { title: 'Sensitive credentials mentioned', severity: 'medium', icon: 'key' },
+    explanation: 'The message mentions sensitive credentials. This alone does not prove they are being requested. Never share an OTP, UPI PIN, CVV or password with someone who contacts you.'
   },
   {
     pattern: /\b(pay now|processing fee|registration fee|security deposit|send money|transfer money|claim fee|payment required|upi payment)\b/i,
@@ -275,16 +275,6 @@ export default function Investigate() {
       )
     }
 
-    if (/(login|signin|verify|verification|update-kyc|kyc|secure-account|password|wallet)/i.test(parsed.pathname + parsed.search)) {
-      add(
-        'Sensitive account action in URL',
-        'The URL path or query refers to login, verification, KYC or account credentials. Check the destination independently before entering any information.',
-        'medium',
-        'key'
-      )
-    }
-
-
     setUrlResult({ host, signals: found })
   }
 
@@ -306,9 +296,9 @@ export default function Investigate() {
   const mediumCount = signals?.filter(signal => signal.severity === 'medium').length ?? 0
 
   const resultTitle =
-    highCount > 0 ? 'High-risk warning signs found' :
+    highCount > 0 ? 'High-concern patterns found' :
     mediumCount > 0 ? 'Some warning signs found' :
-    'No common warning signs detected'
+    'No matching warning patterns'
 
   const resultDescription =
     highCount > 0
