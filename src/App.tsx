@@ -26,6 +26,7 @@ import {
   X,
 } from 'lucide-react'
 import './App.css'
+import detective from './assets/detective.svg'
 import Investigate from './Investigate'
 import Arena from './Arena'
 import Learn from './Learn'
@@ -304,16 +305,11 @@ function App() {
                   <div className="hero-spark spark-one">✦</div>
                   <div className="hero-spark spark-two">✧</div>
                   <div className="mascot-shadow" />
-                  <div className="mascot">
-                    <div className="mascot-hat" />
-                    <div className="mascot-face">
-                      <div className="mascot-eyes"><i /><i /></div>
-                      <div className="mascot-nose" />
-                      <div className="mascot-smile" />
-                    </div>
-                    <div className="mascot-coat" />
-                    <div className="mascot-magnifier"><Search size={29} /></div>
-                  </div>
+                  <img
+                    className="detective-illustration"
+                    src={detective}
+                    alt="ScamLens detective holding a magnifying glass"
+                  />
                   <div className="mascot-note">Let's crack this case!</div>
                 </div>
               </section>
@@ -395,7 +391,7 @@ function App() {
                     </div>
                     <div>
                       <strong>Spot the fake job offer</strong>
-                      <p>Finish all six cases to complete today's mission.</p>
+                      <p>Complete all six Arena cases to finish today's mission.</p>
                     </div>
                   </div>
                   <div className="mission-footer">
