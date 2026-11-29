@@ -31,6 +31,7 @@ import Investigate from './Investigate'
 import Arena from './Arena'
 import Learn from './Learn'
 import Profile from './Profile'
+import ChatAssistant from './ChatAssistant'
 
 type NavItem = 'Home' | 'Investigate' | 'Arena' | 'Learn' | 'Profile'
 
@@ -517,6 +518,7 @@ function App() {
           </footer>
         </div>
       </main>
+      <ChatAssistant />
     </div>
   )
 }
